@@ -7,6 +7,11 @@ Output: outputs/price-comparison_SAMPLE.xlsx
 - 'Summary' sheet: overall KPIs as live formulas (COUNT, MIN, MAX,
   AVERAGE, COUNTIF) over the Comparison sheet, so the summary moves
   if a user edits a price.
+
+The sheet is built from the LATEST snapshot only: the query filters
+on MAX(snapshot_date). Without that filter a second snapshot would
+list every book twice (once per date) — that bug was caught in the
+Nov 2026 review week and fixed here.
 """
 import sqlite3
 from pathlib import Path
@@ -24,6 +29,7 @@ def main():
     rows = con.execute(
         "SELECT b.category, b.title, s.price_gbp, s.rating, s.availability, b.book_url "
         "FROM price_snapshots s JOIN books b ON b.book_url = s.book_url "
+        "WHERE s.snapshot_date = (SELECT MAX(snapshot_date) FROM price_snapshots) "
         "ORDER BY b.category, s.price_gbp"
     ).fetchall()
     snap = con.execute("SELECT MAX(snapshot_date) FROM price_snapshots").fetchone()[0]

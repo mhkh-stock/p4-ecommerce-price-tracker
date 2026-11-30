@@ -5,6 +5,9 @@ __pycache__/
 # OS files
 .DS_Store
 
-# NOTE: data/processed/price_history.db and outputs/price-comparison_SAMPLE.xlsx
-# are intentionally COMMITTED — they are the deliverable (the snapshot and
-# the sheet built from it), not build artefacts. Do not ignore them.
+# NOTE: outputs/price-comparison_SAMPLE.xlsx is intentionally
+# COMMITTED — it is the deliverable (the sheet built from the latest
+# snapshot), not a build artefact. Do not ignore it.
+# data/processed/price_history.db is local-only: database files are
+# never uploaded to the repo; the schema (sql/schema.sql) and the
+# scripts reproduce it, and the sheet carries the snapshot's numbers.

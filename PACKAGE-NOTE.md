@@ -20,7 +20,8 @@ where the next run shows exactly what changed.
 - Summary with live formulas (cheapest, average, most expensive)
 - The price-history database, so future runs show changes, not just lists
 - A short report: price range, cheapest/most expensive, what stands out
-- Sample shown here (1,000 books, 50 categories, snapshot 31 Oct 2026)
+- Sample shown here (1,000 books, 50 categories, snapshots
+  31 Oct + 7 Nov 2026; the sheet is built from the latest snapshot)
   is the exact template a real order starts from
 
 ## What the buyer sends

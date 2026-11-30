@@ -46,7 +46,7 @@ the next run shows price *changes*, not just today's prices.
 | `src/scrape_prices.py` | The scraper: category pagination, polite delays, retry once |
 | `src/build_excel.py` | Builds the Excel sheet from the database |
 | `src/diff_snapshots.py` | Compares the two latest snapshots → `outputs/price-changes.md` (price moves, new/removed, stock changes) |
-| `src/checks.py` | Data-quality checks as code — 9 checks, all passing |
+| `src/checks.py` | Data-quality checks as code — 11 checks, all passing |
 | `outputs/price-report.md` | What the snapshot shows, in plain English |
 | `outputs/price-changes.md` | Change report 31 Oct → 7 Nov 2026 (0 moves — the practice catalogue's prices are static; the diff itself is verified working) |
 
@@ -80,7 +80,7 @@ the next run shows price *changes*, not just today's prices.
 | 5-star books | 196 |
 | In-stock books | 1,000 |
 
-Verification: `python3 src/checks.py` (10 checks pass) plus an
+Verification: `python3 src/checks.py` (11 checks pass) plus an
 independent reopen of the Excel file — 1,001 rows including the header,
 and its min/max/average match the database exactly. One sample product
 URL was also opened live and returned HTTP 200.
@@ -102,7 +102,7 @@ URL was also opened live and returned HTTP 200.
 ## Tools
 
 - Python 3 standard library only (the scraper needs no pip installs)
-- SQLite (price history) · openpyxl (Excel builder only)
+- SQLite (price history) · openpyxl (Excel builder + checks)
 
 ## Data source note
 

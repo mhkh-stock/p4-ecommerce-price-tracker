@@ -19,9 +19,11 @@ scraped category by category in one polite run (0.25s between requests).
    would use on their competitor's catalogue.
 2. **History, not just today.** Prices live in dated snapshots, so the
    next run answers "what changed?" without re-scraping history.
-3. **Clean on arrival.** 9 automated checks pass: no missing prices,
+3. **Clean on arrival.** 11 automated checks pass: no missing prices,
    no missing ratings, no duplicate products, every URL a live
-   catalogue URL (one spot-checked live, HTTP 200).
+   catalogue URL (one spot-checked live, HTTP 200), and the Excel
+   sheet cross-checked against the database (1,000 rows, latest
+   snapshot only).
 
 ## What a client does with the next run
 

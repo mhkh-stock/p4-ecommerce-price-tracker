@@ -1,4 +1,4 @@
-# Data dictionary — P4 price tracker (SAMPLE snapshot, 31 Oct 2026)
+# Data dictionary — P4 price tracker (SAMPLE snapshots, 31 Oct + 7 Nov 2026)
 
 ## Database: `data/processed/price_history.db`
 
