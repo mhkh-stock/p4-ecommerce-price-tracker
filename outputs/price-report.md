@@ -1,7 +1,9 @@
-# Price report — books.toscrape.com snapshot, 31 Oct 2026 (SAMPLE)
+# Price report — books.toscrape.com snapshots, 31 Oct + 7 Nov 2026 (SAMPLE)
 
 Scope: the site's full catalogue — 1,000 books across 50 categories,
 scraped category by category in one polite run (0.25s between requests).
+Both snapshots agree on every number below (the practice catalogue's
+prices are static), so this report describes the current sheet too.
 
 ## Headline numbers
 
