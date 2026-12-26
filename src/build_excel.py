@@ -14,6 +14,7 @@ list every book twice (once per date) — that bug was caught in the
 Nov 2026 review week and fixed here.
 """
 import sqlite3
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -25,7 +26,13 @@ BOLD = Font(bold=True)
 
 
 def main():
-    con = sqlite3.connect(ROOT / "data" / "processed" / "price_history.db")
+    db = ROOT / "data" / "processed" / "price_history.db"
+    if not db.exists():
+        print("data/processed/price_history.db not found — the database "
+              "is generated locally and is not bundled in the repo. Run "
+              "`python3 src/scrape_prices.py` first, then re-run this.")
+        sys.exit(1)
+    con = sqlite3.connect(db)
     rows = con.execute(
         "SELECT b.category, b.title, s.price_gbp, s.rating, s.availability, b.book_url "
         "FROM price_snapshots s JOIN books b ON b.book_url = s.book_url "

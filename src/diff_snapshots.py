@@ -24,6 +24,12 @@ def main():
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
+    if not args.db.exists():
+        print(f"{args.db} not found — the database is generated locally "
+              "and is not bundled in the repo. Run "
+              "`python3 src/scrape_prices.py` first (twice, on two "
+              "different dates, for a diff), then re-run this.")
+        return 1
     con = sqlite3.connect(args.db)
     dates = [r[0] for r in con.execute(
         "SELECT DISTINCT snapshot_date FROM price_snapshots ORDER BY snapshot_date")]

@@ -13,7 +13,16 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
-con = sqlite3.connect(ROOT / "data" / "processed" / "price_history.db")
+DB = ROOT / "data" / "processed" / "price_history.db"
+if not DB.exists():
+    print("data/processed/price_history.db not found — the database is "
+          "generated locally and is not bundled in the repo. Run "
+          "`python3 src/scrape_prices.py` first (it creates the DB with "
+          "a snapshot dated today; the pinned counts below describe the "
+          "31 Oct + 7 Nov 2026 sample snapshots, so update them after a "
+          "fresh scrape).")
+    sys.exit(1)
+con = sqlite3.connect(DB)
 fails = []
 
 
